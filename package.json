@@ -1,11 +1,14 @@
 {
-  "name":"hairDay",
+  "name": "hairDay",
   "description": "Aplicação web de agendamento para corte de cabelo",
   "author": "Renato",
   "scripts": {
-    "server": "json-server --watch server.json --port 3333"
+    "server": "json-server --watch server.json --port 3333",
+    "build": "webpack"
   },
   "devDependencies": {
-    "json-server": "^1.0.0-alpha.21"
+    "json-server": "^1.0.0-alpha.21",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
   }
 }
