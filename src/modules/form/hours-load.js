@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import { hoursClick } from "./hours-click.js";
 
 import { openingHours } from "../../utils/opening-hours.js";
 
@@ -17,7 +18,6 @@ export function hoursLoad({ date }) {
       available: isHourPast,
     };
   });
-
   //RENDERIZA OS HORÁRIOS.
   opening.forEach(({ hour, available }) => {
     const li = document.createElement("li");
@@ -38,8 +38,10 @@ export function hoursLoad({ date }) {
 
     hours.appendChild(li);
   });
-}
 
+  //ADICIONA O EVENTO DE CLIQUE NOS HORÁRIOS DISPONIBLES
+  hoursClick()
+}
 function hourHeaderAdd(title) {
   const header = document.createElement("li");
   header.classList.add("hour-period");
