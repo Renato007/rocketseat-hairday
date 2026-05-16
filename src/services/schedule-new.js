@@ -2,6 +2,7 @@ import { apiConfig } from "./api-config.js";
 
 export async function scheduleNew({ id, name, when }) {
   try {
+    //FAZ A REQUISIÇÃO PARA ENVIAR OS DADOS DO AGENDAMENTO
     await fetch(`${apiConfig.baseURL}/schedules`, {
         method: 'POST',
         headers: {
