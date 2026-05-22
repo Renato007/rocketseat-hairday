@@ -39,7 +39,7 @@ form.onsubmit =  async (event) => {
 
     //INSERE A HORA NA DATA
     const when = dayjs(selectedDate.value).add(hour, "hour");
-    console.log(when);
+    // console.log(when);
     
     //GERAR UM ID
     const id = new Date().getTime()

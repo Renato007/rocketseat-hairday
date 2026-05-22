@@ -5,20 +5,28 @@ import { openingHours } from "../../utils/opening-hours.js";
 
 const hours = document.getElementById("hours");
 
-export function hoursLoad({ date }) {
+export function hoursLoad({ date, dailySchedules }) {
   // limpa a lista de horários.
-  hours.innerHTML = ""
+  hours.innerHTML = "";
+
+  // Obtém a lista de todos os horários ocupados
+  const unavaibleHours = dailySchedules.map((schedule) =>
+    dayjs(schedule.when).format("HH:mm"),
+  );
   
+
   const opening = openingHours.map((hour) => {
     //Recupera somente a hora.
     const [scheduleHour] = hour.split(":");
 
     // Adiciona a hora na date e verificar se está no passado.
-    const isHourPast = dayjs(date).add(scheduleHour, "hour").isAfter(dayjs());
-
+    const isHourPast = dayjs(date).add(scheduleHour, "hour").isBefore(dayjs());
+    
+    const available = !unavaibleHours.includes(hour) && !isHourPast    
+    
     return {
       hour,
-      available: isHourPast,
+      available,
     };
   });
   //RENDERIZA OS HORÁRIOS.
@@ -43,7 +51,7 @@ export function hoursLoad({ date }) {
   });
 
   //ADICIONA O EVENTO DE CLIQUE NOS HORÁRIOS DISPONIBLES
-  hoursClick()
+  hoursClick();
 }
 function hourHeaderAdd(title) {
   const header = document.createElement("li");

@@ -16,5 +16,5 @@ export async function schedulesDay() {
   schedulesShow({dailySchedules})
 
   //REDERIZA AS HORAS DISPONÍVEIS.
-  hoursLoad({ date });
+  hoursLoad({ date, dailySchedules });
 }
